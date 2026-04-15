@@ -1,0 +1,52 @@
+<%- include("partials/header", { title }) %>
+
+<div class="page-wrapper">
+  <div class="form-card">
+    <h1>Edit Employee</h1>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/admin/employees/<%= employee.id %>/update">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" value="<%= employee.name %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Designation</label>
+        <input type="text" name="designation" value="<%= employee.designation %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" value="<%= employee.email %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Contact</label>
+        <input type="text" name="contact" value="<%= employee.contact %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" name="department" value="<%= employee.department %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Joining Date</label>
+        <input type="date" name="joiningDate" value="<%= employee.joiningDate %>" required />
+      </div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" name="location" value="<%= employee.location %>" required />
+      </div>
+
+      <button class="btn btn-primary" type="submit">Update Employee</button>
+    </form>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

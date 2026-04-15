@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "password123",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "user1",
+    "password": "user123",
+    "role": "user"
+  },
+  {
+    "id": 3,
+    "name": "Ikechi Weke",
+    "designation": "full-time",
+    "email": "weke123@7mile.com",
+    "contact": "313-777-7677",
+    "department": "Marketing",
+    "joiningDate": "2026-04-15",
+    "location": "Remote"
+  }
+]

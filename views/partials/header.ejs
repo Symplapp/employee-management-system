@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">EMS Portal</a>
+    <div class="nav-links">
+      <% if (currentUser) { %>
+        <% if (currentUser.role === "admin") { %>
+          <a href="/admin/dashboard">Dashboard</a>
+          <a href="/admin/employees/new">Add Employee</a>
+        <% } else { %>
+          <a href="/directory">Directory</a>
+        <% } %>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/admin/login">Admin Login</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">User Login</a>
+      <% } %>
+    </div>
+  </nav>

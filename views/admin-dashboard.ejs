@@ -1,0 +1,45 @@
+<%- include("partials/header", { title }) %>
+
+<div class="page-wrapper">
+  <div class="dashboard-header">
+    <h1>Welcome, Admin!</h1>
+  </div>
+
+  <div class="card">
+    <div class="stats-box">Total Employees: <%= totalEmployees %></div>
+    <div>
+      <a class="btn btn-primary" href="/admin/employees/new">+ Add Employee</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Recent Employees</h3>
+
+    <% if (recentEmployees.length === 0) { %>
+      <p>No employees available yet.</p>
+    <% } else { %>
+      <div class="employee-grid">
+        <% recentEmployees.forEach((employee) => { %>
+          <div class="employee-card">
+            <h4><%= employee.name %></h4>
+            <p><strong>Designation:</strong> <%= employee.designation %></p>
+            <p><strong>Email:</strong> <%= employee.email %></p>
+            <p><strong>Contact:</strong> <%= employee.contact %></p>
+            <p><strong>Department:</strong> <%= employee.department %></p>
+            <p><strong>Joining Date:</strong> <%= employee.joiningDate %></p>
+            <p><strong>Location:</strong> <%= employee.location %></p>
+
+            <div class="actions">
+              <form method="POST" action="/admin/employees/<%= employee.id %>/delete">
+                <button class="btn btn-danger" type="submit">Delete</button>
+              </form>
+              <a class="btn btn-primary" href="/admin/employees/<%= employee.id %>/edit">Edit</a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
